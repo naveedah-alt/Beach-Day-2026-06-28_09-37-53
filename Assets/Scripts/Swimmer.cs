@@ -3,8 +3,9 @@ using UnityEngine;
 public class Swimmer : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private bool willDrown;
-    private float lifeSpan;
+    public bool willDrown;
+    public float lifeSpan;
+    public float timeSpawned;
     public float maxX;
     public float minX;
     public float maxZ;
@@ -13,7 +14,11 @@ public class Swimmer : MonoBehaviour
     public bool saved;
     void Start()
     {
+        // timeSpawned = 0.0f;
         saved = false;
+        int drownChance = Random.Range(0, 2);
+        willDrown = drownChance==1;
+        lifeSpan = Random.Range(20.0f, 40.0f);
     }
 
     // Update is called once per frame

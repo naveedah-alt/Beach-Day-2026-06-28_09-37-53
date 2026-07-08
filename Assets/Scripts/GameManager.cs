@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     public List<Swimmer> activeSwimmers;
     public List<Tanner> activeTanners;
     public List<Trash> activeTrash;
@@ -18,6 +19,7 @@ public class GameManager : MonoBehaviour
     private float timeLastSwimmer;
     private float timeLastTanner;
     private float timeLastTrash;
+    public int score;
 
     //Start with a select number of each
     void Start()
@@ -79,7 +81,16 @@ public class GameManager : MonoBehaviour
                 //Swimmer deleteSwimmer = activeSwimmers[i];
                 activeSwimmers[i].kill();
                 activeSwimmers.Remove(activeSwimmers[i]);
+                score += 20;
                 
+            } else if (activeSwimmers[i].willDrown)
+            {
+                if (currentTime - activeSwimmers[i].timeSpawned >= activeSwimmers[i].lifeSpan)
+                {
+                    activeSwimmers[i].kill();
+                    activeSwimmers.Remove(activeSwimmers[i]);
+                    score -= 20;
+                }
             }
         }
     }
@@ -94,7 +105,16 @@ public class GameManager : MonoBehaviour
                 //Tanner deleteTanner = activeTanners[i];
                 activeTanners[i].kill();
                 activeTanners.Remove(activeTanners[i]);
+                score += 10;
                 
+            } else if (activeTanners[i].willBurn)
+            {
+                if (currentTime - activeTanners[i].timeSpawned >= activeTanners[i].lifeSpan)
+                {
+                    activeTanners[i].kill();
+                    activeTanners.Remove(activeTanners[i]);
+                    score -= 10;
+                }
             }
         }
     }
@@ -109,6 +129,7 @@ public class GameManager : MonoBehaviour
                 //Trash deleteTrash = activeTrash[i];
                 activeTrash[i].kill();
                 activeTrash.Remove(activeTrash[i]);
+                score += 5;
                 
             }
         }
@@ -120,6 +141,7 @@ public class GameManager : MonoBehaviour
         activeSwimmers.Add(Instantiate(swimmer, swimmer.getRandomPosition(), Quaternion.identity));
         // activeSwimmers.Add(newSwimmer);
         timeLastSwimmer = Time.time;
+        activeSwimmers[activeSwimmers.Count - 1].timeSpawned = Time.time;
         
     }
 
@@ -129,6 +151,7 @@ public class GameManager : MonoBehaviour
         activeTanners.Add(Instantiate(tanner, tanner.getRandomPosition(), Quaternion.identity));
         //activeTanners.Add(newTanner);
         timeLastTanner = Time.time;
+        activeTanners[activeTanners.Count - 1].timeSpawned = Time.time;
     }
 
     void spawnNewTrash()

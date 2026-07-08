@@ -3,7 +3,9 @@ using UnityEngine;
 public class Tanner : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private float lifeSpan;
+    public bool willBurn;
+    public float lifeSpan;
+    public float timeSpawned;
     public float maxX;
     public float minX;
     public float maxZ;
@@ -14,7 +16,11 @@ public class Tanner : MonoBehaviour
     // public float minX;
     void Start()
     {
+        // timeSpawned = 0.0f;
         saved = false;
+        int burnChance = Random.Range(0, 2);
+        willBurn = burnChance==1;
+        lifeSpan = Random.Range(20.0f, 40.0f);
     }
 
     // Update is called once per frame
