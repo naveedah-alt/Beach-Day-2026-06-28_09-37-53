@@ -14,9 +14,14 @@ public class PlayerMovement : MonoBehaviour
     public PlayerInput inputAction;
     [SerializeField]
     private bool canJump = false;
+
+    public SphereCollider interactCollider;
+
+    public bool canInteract;
     //public Collider bottomCollider;
     void Start()
     {
+        canInteract = false;
         rb = GetComponent<Rigidbody>();
         inputAction = GetComponent<PlayerInput>();
     }
@@ -33,7 +38,8 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         Vector3 movement = new Vector3(movementX, 0.0f, movementY);
-        rb.AddForce(movement * speed);
+        //rb.AddForce(movement * speed, ForceMode.VelocityChange);
+        gameObject.transform.Translate(movement*speed);
     }
 
     private void OnMove(InputValue movementValue)
@@ -57,6 +63,25 @@ public class PlayerMovement : MonoBehaviour
            
         }
         
+    }
+
+    void OnInteract()
+    {
+        Debug.Log("e hit, will interact");
+        if (canInteract)
+        {
+            if (interactCollider.GetComponent<Interact>().interactedObject.GetComponent<Swimmer>() != null)
+            {
+                interactCollider.GetComponent<Interact>().interactedObject.GetComponent<Swimmer>().interact();
+            } else if (interactCollider.GetComponent<Interact>().interactedObject.GetComponent<Tanner>() != null)
+            {
+                interactCollider.GetComponent<Interact>().interactedObject.GetComponent<Tanner>().interact();
+            } else if (interactCollider.GetComponent<Interact>().interactedObject.GetComponent<Trash>() != null)
+            {
+                interactCollider.GetComponent<Interact>().interactedObject.GetComponent<Trash>().interact();
+            }
+            //interactCollider.GetComponent<Interact>().interactedObject
+        }
     }
 
     public void allowJump()
