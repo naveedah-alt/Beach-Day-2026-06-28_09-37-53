@@ -137,8 +137,30 @@ public class GameManager : MonoBehaviour
 
     void spawnNewSwimmer()
     {
+        Vector3 position = swimmer.getRandomPosition();
+        RaycastHit hit;
+        float yValueSand = 0.0f;
+        // Does the ray intersect any objects excluding the player layer
+        if (Physics.Raycast(position, transform.TransformDirection(Vector3.down), out hit, Mathf.Infinity, 3))
+        {
+            if (hit.transform.gameObject.layer == 8)
+            {
+                position = swimmer.getRandomPosition();
+            }
+            if (hit.transform.gameObject.layer == 4)
+            {
+                yValueSand = hit.transform.position.y;
+            }
+        }
+        for (int i = 0; i < activeSwimmers.Count; i++)
+        {
+            if (position==activeSwimmers[i].transform.position)
+            {
+                position = swimmer.getRandomPosition();
+            }
+        }
         //Swimmer newSwimmer = new Swimmer();
-        activeSwimmers.Add(Instantiate(swimmer, swimmer.getRandomPosition(), Quaternion.identity));
+        activeSwimmers.Add(Instantiate(swimmer, position, Quaternion.identity));
         // activeSwimmers.Add(newSwimmer);
         timeLastSwimmer = Time.time;
         activeSwimmers[activeSwimmers.Count - 1].timeSpawned = Time.time;
@@ -147,8 +169,35 @@ public class GameManager : MonoBehaviour
 
     void spawnNewTanner()
     {
+        Vector3 position = tanner.getRandomPosition();
+        for (int i = 0; i < activeTanners.Count; i++)
+        {
+            if (position.x==activeTrash[i].transform.position.x && position.z==activeTrash[i].transform.position.z)
+            {
+                position = tanner.getRandomPosition();
+            }
+        }
+        RaycastHit hit;
+        float yValueSand = 0.0f;
+        // Does the ray intersect any objects excluding the player layer
+        if (Physics.Raycast(position, Vector3.down, out hit, Mathf.Infinity))
+        {
+            Debug.Log(hit.transform.gameObject + "tanner");
+            if (hit.transform.gameObject.layer == 8)
+            {
+                position = tanner.getRandomPosition();
+            }
+            if (hit.transform.gameObject.layer == 9)
+            {
+                yValueSand = hit.point.y + tanner.transform.localScale.y;
+                Debug.Log(yValueSand + "tanner");
+                position.y = yValueSand;
+            }
+        }
+        
+
         //Tanner newTanner = new Tanner();
-        activeTanners.Add(Instantiate(tanner, tanner.getRandomPosition(), Quaternion.identity));
+        activeTanners.Add(Instantiate(tanner, position, Quaternion.identity));
         //activeTanners.Add(newTanner);
         timeLastTanner = Time.time;
         activeTanners[activeTanners.Count - 1].timeSpawned = Time.time;
@@ -156,8 +205,35 @@ public class GameManager : MonoBehaviour
 
     void spawnNewTrash()
     {
+        Vector3 position = trash.getRandomPosition();
+        for (int i = 0; i < activeTrash.Count; i++)
+        {
+            if (position.x==activeTrash[i].transform.position.x && position.z==activeTrash[i].transform.position.z)
+            {
+                position = trash.getRandomPosition();
+            }
+        }
+        RaycastHit hit;
+        float yValueSand = 0.0f;
+        // Does the ray intersect any objects excluding the player layer
+        if (Physics.Raycast(position, Vector3.down, out hit, Mathf.Infinity))
+        {
+            Debug.Log(hit.transform.gameObject + "trash");
+            if (hit.transform.gameObject.layer == 8)
+            {
+                position = trash.getRandomPosition();
+            }
+            if (hit.transform.gameObject.layer == 9)
+            {
+                yValueSand = hit.point.y + trash.transform.localScale.y;
+                Debug.Log(yValueSand + "trash");
+                position.y = yValueSand;
+            }
+        }
+        //Debug.Log(yValueSand);
+
         //Trash newTrash = new Trash();
-        activeTrash.Add(Instantiate(trash, trash.getRandomPosition(), Quaternion.identity));
+        activeTrash.Add(Instantiate(trash, position, Quaternion.identity));
         //activeTrash.Add(newTrash);
         timeLastTrash = Time.time;
     }
