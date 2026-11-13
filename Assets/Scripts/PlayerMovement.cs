@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Rigidbody rb;
+    public bool allowMovement;
     private float movementX;
     private float movementY;
     private float movementZ;
@@ -23,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     //public Collider bottomCollider;
     void Start()
     {
+        allowMovement = true;
         canInteract = false;
         rb = GetComponent<Rigidbody>();
         inputAction = GetComponent<PlayerInput>();
@@ -52,9 +54,11 @@ public class PlayerMovement : MonoBehaviour
         //     anim.SetBool("Walking", false);
         // }
         
-        if (movement != Vector3.zero)
+        if (movement != Vector3.zero && allowMovement)
         {
-            gameObject.transform.Translate(movement*speed);
+            Vector3 newPos = transform.position + (movement.normalized*speed);
+            gameObject.GetComponent<Rigidbody>().MovePosition(newPos);
+            //gameObject.transform.Translate(movement*speed);
             // transform.rotation = Quaternion.LookRotation(movement);
         }
         //transform.position = Vector3.MoveTowards(transform.position, movement, 1.0f);
@@ -67,7 +71,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnMove(InputValue movementValue)
     {
-        Vector2 movementVector = movementValue.Get<Vector2>();
+        Vector2 movementVector;
+        if (allowMovement)
+        {
+            movementVector = movementValue.Get<Vector2>();
+        } else
+        {
+            movementVector = Vector2.zero;
+        }
+        
 
         // RaycastHit hit;
         // if (Physics.Raycast(transform.position, -Vector3.up, out hit)) {
@@ -109,7 +121,7 @@ public class PlayerMovement : MonoBehaviour
         
     }
 
-    void OnInteract()
+    public void OnInteract()
     {
         //Debug.Log("e hit, will interact");
         if (canInteract)

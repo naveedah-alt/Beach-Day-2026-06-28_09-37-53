@@ -129,11 +129,11 @@ MonoBehaviour:
   willDrown: 0
   lifeSpan: 0
   timeSpawned: 0
-  maxX: 170
-  minX: -200
-  maxZ: 1280
-  minZ: 1120
-  y: 526.8
+  maxX: 209.8
+  minX: -209.8
+  maxZ: 1283.9
+  minZ: 1189.7
+  y: 525.2
   saved: 0
 --- !u!1 &8849149098026257666
 GameObject:
@@ -202,7 +202,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4942b1402e5d443829eaf2a1e6ec414a, type: 2}
+  - {fileID: 2100000, guid: 7654dc57fc55c4e27bb5f3a0a1c9d989, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

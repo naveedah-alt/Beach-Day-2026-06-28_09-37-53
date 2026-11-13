@@ -19,7 +19,7 @@ public class Interact : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag != "Ground")
+        if (other.gameObject.tag != "Ground" && other.gameObject.layer != 8)
         {
             player.canInteract = true;
             interactedObject = other.gameObject;
@@ -28,7 +28,7 @@ public class Interact : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag != "Ground")
+        if (other.gameObject.tag != "Ground" && other.gameObject.layer != 8)
         {
             player.canInteract = false;
             //interactedObject = collision.gameObject;

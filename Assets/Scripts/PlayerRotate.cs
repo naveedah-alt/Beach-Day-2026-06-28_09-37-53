@@ -13,7 +13,7 @@ public class PlayerRotate : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!parent.getMovement().Equals(Vector3.zero))
+        if (!parent.getMovement().Equals(Vector3.zero) && parent.allowMovement)
         {
             anim.SetBool("Running", true);
             transform.rotation = Quaternion.Slerp (transform.rotation, Quaternion.LookRotation (parent.getMovement()), Time.deltaTime * 5f);

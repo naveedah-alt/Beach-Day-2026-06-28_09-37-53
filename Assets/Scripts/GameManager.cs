@@ -1,5 +1,10 @@
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+
+
 
 public class GameManager : MonoBehaviour
 {
@@ -8,6 +13,7 @@ public class GameManager : MonoBehaviour
     public List<Swimmer> activeSwimmers;
     public List<Tanner> activeTanners;
     public List<Trash> activeTrash;
+    public List<Swimmer> swimmerPrefabs;
     public Swimmer swimmer;
     public Tanner tanner;
     public Trash trash;
@@ -20,18 +26,38 @@ public class GameManager : MonoBehaviour
     private float timeLastTanner;
     private float timeLastTrash;
     public int score;
+    public TextMeshProUGUI numberOfSwimmers;
+    public TextMeshProUGUI numberOfTanners;
+    public TextMeshProUGUI numberOfTrash;
+    public TextMeshProUGUI scoreDisplay;
+    public TextMeshProUGUI timer;
+    public PlayerMovement player;
+    public int swimmersSaved;
+    public int tannersSaved;
+    public int trashSaved;
+    public int duration = 93;
+    public int timeRemaining;
+    public bool isCountingDown = false;
+    public Material franticMaterial;
+    [SerializeField] private LayerMask hitLayers;
 
     //Start with a select number of each
     void Start()
     {
+        if (!isCountingDown) {
+            isCountingDown = true;
+            timeRemaining = duration;
+            Invoke ( "_tick", 1f );
+        }
+        swimmersSaved = 0;
         activeSwimmers = new List<Swimmer>();
         activeTanners = new List<Tanner>();
         activeTrash = new List<Trash>();
         currentTime = Time.time;
-        timeBetweenSpawnSwimmer = Random.Range(20.0f, 30.0f);
-        timeBetweenSpawnTanner = Random.Range(60.0f, 80.0f);
-        timeBetweenSpawnTrash = Random.Range(60.0f, 80.0f);
-        int startRandomSpawnIndex = Random.Range(0, 3);
+        timeBetweenSpawnSwimmer = UnityEngine.Random.Range(5.0f, 15.0f);
+        timeBetweenSpawnTanner = UnityEngine.Random.Range(10.0f, 15.0f);
+        timeBetweenSpawnTrash = UnityEngine.Random.Range(5.0f, 10.0f);
+        int startRandomSpawnIndex = UnityEngine.Random.Range(0, 3);
         if (startRandomSpawnIndex == 0)
         {
             spawnNewSwimmer();
@@ -43,7 +69,7 @@ public class GameManager : MonoBehaviour
             spawnNewSwimmer();
             spawnNewTanner();
         };
-        for (int i = 0; i < Random.Range(2, 6); i++)
+        for (int i = 0; i < UnityEngine.Random.Range(6, 12); i++)
         {
             spawnNewTrash();
         }
@@ -52,6 +78,21 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (timeRemaining <= 0)
+        {
+            player.allowMovement = false;
+        }
+        if (timeRemaining%60 < 10)
+        {
+            timer.text = Math.Floor((double)timeRemaining/60) + ":0" + timeRemaining%60;
+        } else
+        {
+            timer.text = Math.Floor((double)timeRemaining/60) + ":" + timeRemaining%60;
+        }
+        scoreDisplay.text = score.ToString();
+        numberOfSwimmers.text = swimmersSaved.ToString();
+        numberOfTanners.text = tannersSaved.ToString();
+        numberOfTrash.text = trashSaved.ToString();
         currentTime = Time.time;
         refreshSwimmers();
         refreshTanners();
@@ -77,7 +118,7 @@ public class GameManager : MonoBehaviour
         {
             if (activeSwimmers[i].saved)
             {
-                
+                swimmersSaved++;
                 //Swimmer deleteSwimmer = activeSwimmers[i];
                 activeSwimmers[i].kill();
                 activeSwimmers.Remove(activeSwimmers[i]);
@@ -91,6 +132,11 @@ public class GameManager : MonoBehaviour
                     activeSwimmers.Remove(activeSwimmers[i]);
                     score -= 20;
                 }
+                if (currentTime - activeSwimmers[i].timeSpawned <= 5.0f)
+                {
+                    activeSwimmers[i].anim.SetBool("Frantic", true);
+                    activeSwimmers[i].mapIcon.GetComponent<MeshRenderer>().material = franticMaterial;
+                }
             }
         }
     }
@@ -101,7 +147,7 @@ public class GameManager : MonoBehaviour
         {
             if (activeTanners[i].saved)
             {
-                
+                tannersSaved++;
                 //Tanner deleteTanner = activeTanners[i];
                 activeTanners[i].kill();
                 activeTanners.Remove(activeTanners[i]);
@@ -125,7 +171,7 @@ public class GameManager : MonoBehaviour
         {
             if (activeTrash[i].collected)
             {
-                
+                trashSaved++;
                 //Trash deleteTrash = activeTrash[i];
                 activeTrash[i].kill();
                 activeTrash.Remove(activeTrash[i]);
@@ -135,32 +181,44 @@ public class GameManager : MonoBehaviour
         }
     }
 
+
     void spawnNewSwimmer()
     {
-        Vector3 position = swimmer.getRandomPosition();
+        Swimmer swimmerTemplate = swimmerPrefabs[UnityEngine.Random.Range(0, swimmerPrefabs.Count)];
+        Vector3 position = swimmerTemplate.getRandomPosition();
+        position.y = 800.0f;
         RaycastHit hit;
-        float yValueSand = 0.0f;
-        // Does the ray intersect any objects excluding the player layer
-        if (Physics.Raycast(position, transform.TransformDirection(Vector3.down), out hit, Mathf.Infinity, 3))
-        {
-            if (hit.transform.gameObject.layer == 8)
-            {
-                position = swimmer.getRandomPosition();
-            }
-            if (hit.transform.gameObject.layer == 4)
-            {
-                yValueSand = hit.transform.position.y;
-            }
-        }
         for (int i = 0; i < activeSwimmers.Count; i++)
         {
-            if (position==activeSwimmers[i].transform.position)
+            if (position.x==activeSwimmers[i].transform.position.x && position.z==activeSwimmers[i].transform.position.z)
             {
-                position = swimmer.getRandomPosition();
+                position = swimmerTemplate.getRandomPosition();
+                
             }
         }
+        position.y = 800.0f;
+        bool hitObstacle = true;
+        // Does the ray intersect any objects excluding the player layer
+        while (Physics.Raycast(position, transform.TransformDirection(Vector3.down), out hit, Mathf.Infinity, hitLayers) && hitObstacle)
+        {
+            Debug.Log(hit.collider.gameObject);
+            if (hit.collider.gameObject.layer == 8)
+            {
+                hitObstacle = true;
+                Debug.Log("changing swimmer pos");
+                position = swimmerTemplate.getRandomPosition();
+                position.y = 800.0f;
+            } else
+            {
+                Debug.Log("swimmer pos fine");
+                hitObstacle = false;
+            }
+            
+        }
+        
+        position.y = swimmerTemplate.y;
         //Swimmer newSwimmer = new Swimmer();
-        activeSwimmers.Add(Instantiate(swimmer, position, Quaternion.identity));
+        activeSwimmers.Add(Instantiate(swimmerTemplate, position, swimmerTemplate.transform.rotation));
         // activeSwimmers.Add(newSwimmer);
         timeLastSwimmer = Time.time;
         activeSwimmers[activeSwimmers.Count - 1].timeSpawned = Time.time;
@@ -172,7 +230,7 @@ public class GameManager : MonoBehaviour
         Vector3 position = tanner.getRandomPosition();
         for (int i = 0; i < activeTanners.Count; i++)
         {
-            if (position.x==activeTrash[i].transform.position.x && position.z==activeTrash[i].transform.position.z)
+            if (position.x==activeTanners[i].transform.position.x && position.z==activeTanners[i].transform.position.z)
             {
                 position = tanner.getRandomPosition();
             }
@@ -182,15 +240,15 @@ public class GameManager : MonoBehaviour
         // Does the ray intersect any objects excluding the player layer
         if (Physics.Raycast(position, Vector3.down, out hit, Mathf.Infinity))
         {
-            Debug.Log(hit.transform.gameObject + "tanner");
-            if (hit.transform.gameObject.layer == 8)
+            //Debug.Log(hit.transform.gameObject + "tanner");
+            while (hit.transform.gameObject.layer == 8)
             {
                 position = tanner.getRandomPosition();
             }
             if (hit.transform.gameObject.layer == 9)
             {
                 yValueSand = hit.point.y + tanner.transform.localScale.y;
-                Debug.Log(yValueSand + "tanner");
+                //Debug.Log(yValueSand + "tanner");
                 position.y = yValueSand;
             }
         }
@@ -218,15 +276,15 @@ public class GameManager : MonoBehaviour
         // Does the ray intersect any objects excluding the player layer
         if (Physics.Raycast(position, Vector3.down, out hit, Mathf.Infinity))
         {
-            Debug.Log(hit.transform.gameObject + "trash");
-            if (hit.transform.gameObject.layer == 8)
+            //Debug.Log(hit.transform.gameObject + "trash");
+            while (hit.transform.gameObject.layer == 8)
             {
                 position = trash.getRandomPosition();
             }
             if (hit.transform.gameObject.layer == 9)
             {
                 yValueSand = hit.point.y + trash.transform.localScale.y;
-                Debug.Log(yValueSand + "trash");
+                //Debug.Log(yValueSand + "trash");
                 position.y = yValueSand;
             }
         }
@@ -236,5 +294,14 @@ public class GameManager : MonoBehaviour
         activeTrash.Add(Instantiate(trash, position, Quaternion.identity));
         //activeTrash.Add(newTrash);
         timeLastTrash = Time.time;
+    }
+
+    private void _tick() {
+        timeRemaining--;
+        if(timeRemaining > 0) {
+            Invoke ( "_tick", 1f );
+        } else {
+            isCountingDown = false;
+        }
     }
 }

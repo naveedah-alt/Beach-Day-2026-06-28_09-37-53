@@ -106,9 +106,6 @@
             "m_Id": "3e10c6ea8a0e4c0a8f073098983f4e51"
         },
         {
-            "m_Id": "21f774f02fea4c2e9aee31a673097ab7"
-        },
-        {
             "m_Id": "5cc143dc947c407581e59432f24f6ea8"
         },
         {
@@ -1435,9 +1432,6 @@
             },
             {
                 "m_Id": "827f5696f60947ccac5716f696e21503"
-            },
-            {
-                "m_Id": "21f774f02fea4c2e9aee31a673097ab7"
             }
         ]
     },
@@ -2733,40 +2727,6 @@
         "m_SerializableColors": []
     },
     "m_SerializedDescriptor": "SurfaceDescription.Emission"
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
-    "m_ObjectId": "21f774f02fea4c2e9aee31a673097ab7",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "SurfaceDescription.Alpha",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "fcfe602b7d2245c6b63c48775913682f"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_SerializedDescriptor": "SurfaceDescription.Alpha"
 }
 
 {
@@ -6744,7 +6704,7 @@
     "m_ObjectId": "8b463cf259da432193405c7af2c6553b",
     "m_Title": "Absorption Formula",
     "m_Position": {
-        "x": -2149.5,
+        "x": -2149.499755859375,
         "y": 276.5
     }
 }
@@ -6854,7 +6814,7 @@
     "m_ObjectId": "8e2dbc7adde24d40a90cc9a6983c895c",
     "m_Title": "Depth",
     "m_Position": {
-        "x": -2888.0,
+        "x": -2887.999755859375,
         "y": 512.0
     }
 }
@@ -10640,7 +10600,7 @@
         "m_Id": "006c8b62eb63489ba8a768c2e2375923"
     },
     "m_AllowMaterialOverride": false,
-    "m_SurfaceType": 1,
+    "m_SurfaceType": 0,
     "m_ZTestMode": 4,
     "m_ZWriteControl": 0,
     "m_AlphaMode": 0,
@@ -10904,22 +10864,6 @@
     "m_StageCapability": 3,
     "m_Value": 0.0,
     "m_DefaultValue": 0.0,
-    "m_Labels": [],
-    "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
-    "m_ObjectId": "fcfe602b7d2245c6b63c48775913682f",
-    "m_Id": 0,
-    "m_DisplayName": "Alpha",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Alpha",
-    "m_StageCapability": 2,
-    "m_Value": 1.0,
-    "m_DefaultValue": 1.0,
     "m_Labels": [],
     "m_LiteralMode": false
 }
