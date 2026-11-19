@@ -8,7 +8,7 @@ public class Camera : MonoBehaviour
     public float distance;
     void Start()
     {
-        offset = 15.5f;
+        offset = 13f;
     }
 
     // Update is called once per frame

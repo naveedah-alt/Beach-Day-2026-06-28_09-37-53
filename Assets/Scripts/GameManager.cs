@@ -240,7 +240,7 @@ public class GameManager : MonoBehaviour
         // Does the ray intersect any objects excluding the player layer
         if (Physics.Raycast(position, Vector3.down, out hit, Mathf.Infinity))
         {
-            //Debug.Log(hit.transform.gameObject + "tanner");
+            Debug.Log(hit.transform.gameObject + "tanner");
             while (hit.transform.gameObject.layer == 8)
             {
                 position = tanner.getRandomPosition();
