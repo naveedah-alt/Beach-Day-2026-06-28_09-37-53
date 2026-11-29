@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public List<Tanner> activeTanners;
     public List<Trash> activeTrash;
     public List<Swimmer> swimmerPrefabs;
+    public List<Tanner> tannerPrefabs;
     public Swimmer swimmer;
     public Tanner tanner;
     public Trash trash;
@@ -161,6 +162,11 @@ public class GameManager : MonoBehaviour
                     activeTanners.Remove(activeTanners[i]);
                     score -= 10;
                 }
+                if (currentTime - activeTanners[i].timeSpawned <= 5.0f)
+                {
+                    activeTanners[i].anim.SetBool("Frantic", true);
+                    activeTanners[i].mapIcon.GetComponent<MeshRenderer>().material = franticMaterial;
+                }
             }
         }
     }
@@ -227,12 +233,13 @@ public class GameManager : MonoBehaviour
 
     void spawnNewTanner()
     {
-        Vector3 position = tanner.getRandomPosition();
+        Tanner tannerTemplate = tannerPrefabs[UnityEngine.Random.Range(0, tannerPrefabs.Count)];
+        Vector3 position = tannerTemplate.getRandomPosition();
         for (int i = 0; i < activeTanners.Count; i++)
         {
             if (position.x==activeTanners[i].transform.position.x && position.z==activeTanners[i].transform.position.z)
             {
-                position = tanner.getRandomPosition();
+                position = tannerTemplate.getRandomPosition();
             }
         }
         RaycastHit hit;
@@ -243,11 +250,11 @@ public class GameManager : MonoBehaviour
             Debug.Log(hit.transform.gameObject + "tanner");
             while (hit.transform.gameObject.layer == 8)
             {
-                position = tanner.getRandomPosition();
+                position = tannerTemplate.getRandomPosition();
             }
             if (hit.transform.gameObject.layer == 9)
             {
-                yValueSand = hit.point.y + tanner.transform.localScale.y;
+                yValueSand = hit.point.y + tannerTemplate.transform.localScale.y;
                 //Debug.Log(yValueSand + "tanner");
                 position.y = yValueSand;
             }
@@ -255,7 +262,7 @@ public class GameManager : MonoBehaviour
         
 
         //Tanner newTanner = new Tanner();
-        activeTanners.Add(Instantiate(tanner, position, Quaternion.identity));
+        activeTanners.Add(Instantiate(tannerTemplate, position, Quaternion.identity));
         //activeTanners.Add(newTanner);
         timeLastTanner = Time.time;
         activeTanners[activeTanners.Count - 1].timeSpawned = Time.time;

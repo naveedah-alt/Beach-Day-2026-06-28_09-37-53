@@ -12,10 +12,13 @@ public class Tanner : MonoBehaviour
     public float minZ;
     public float y;
     public bool saved;
+    public Animator anim;
+    public GameObject mapIcon;
     // public float maxX;
     // public float minX;
     void Start()
     {
+        anim = gameObject.GetComponent<Animator>();
         // timeSpawned = 0.0f;
         saved = false;
         int burnChance = Random.Range(0, 2);
