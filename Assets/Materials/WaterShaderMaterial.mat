@@ -178,7 +178,7 @@ Material:
     - _Surface_Foam_Speed: 0.057
     - _Surface_Foam_Tiling: 48.2
     - _Tiling: 0
-    - _TilingFoam: 35.6
+    - _TilingFoam: 57.5
     - _Wave_Length: 1.75
     - _Wave_Speed: 0.358
     - _Wave_Steepness: 0.715
@@ -187,13 +187,13 @@ Material:
     - _ZWrite: 1
     - _depth: 14.13
     m_Colors:
-    - _Absorption_Color: {r: 0.38568, g: 0.71254134, b: 0.764151, a: 0}
+    - _Absorption_Color: {r: 0.3436276, g: 0.6832832, b: 0.735849, a: 0}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorFoam: {r: 1, g: 1, b: 1, a: 0}
+    - _ColorFoam: {r: 0.6462264, g: 1, b: 0.97502136, a: 0}
     - _Deep_Color: {r: 0, g: 0.28705508, b: 0.6132076, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _FoamColor: {r: 0.7686294, g: 4.258486, b: 4.7357492, a: 1}
+    - _FoamColor: {r: 5.93489, g: 6.2765565, b: 6.3225965, a: 1}
     - _Horizon_Color: {r: 0.8301887, g: 0.11356357, b: 0.43962315, a: 0}
     - _Intersection_Foam_Color: {r: 1, g: 1, b: 1, a: 0}
     - _Shallow_Color: {r: 0, g: 0.5993915, b: 0.9339623, a: 0.7843137}
@@ -201,7 +201,7 @@ Material:
     - _Specular_Color: {r: 1, g: 1, b: 1, a: 0}
     - _Surface_Foam_Color: {r: 1, g: 1, b: 1, a: 0}
     - _UV: {r: 0, g: 0, b: 0, a: 0}
-    - _Water_Color: {r: 0.5803922, g: 1, b: 0.9706818, a: 1}
+    - _Water_Color: {r: 0.6367924, g: 0.99233663, b: 1, a: 1}
     - _Wave_Directions: {r: 0, g: 0.5, b: 1, a: 0.2}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

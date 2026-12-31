@@ -21,9 +21,12 @@ public class PlayerMovement : MonoBehaviour
     public bool canInteract;
     private Animator anim;
     private Vector2 rotationCurrent;
+    public bool hasMoved;
+    public bool hasInteracted;
     //public Collider bottomCollider;
     void Start()
     {
+        hasMoved = false;
         allowMovement = true;
         canInteract = false;
         rb = GetComponent<Rigidbody>();
@@ -56,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
         
         if (movement != Vector3.zero && allowMovement)
         {
+            hasMoved = true;
             Vector3 newPos = transform.position + (movement.normalized*speed);
             gameObject.GetComponent<Rigidbody>().MovePosition(newPos);
             //gameObject.transform.Translate(movement*speed);
@@ -126,6 +130,7 @@ public class PlayerMovement : MonoBehaviour
         //Debug.Log("e hit, will interact");
         if (canInteract)
         {
+            hasInteracted = true;
             //Debug.Log("can interact");
             if (interactCollider.GetComponent<Interact>().interactedObject.GetComponent<Swimmer>() != null)
             {

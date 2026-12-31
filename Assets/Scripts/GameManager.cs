@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -41,15 +42,19 @@ public class GameManager : MonoBehaviour
     public bool isCountingDown = false;
     public Material franticMaterial;
     [SerializeField] private LayerMask hitLayers;
+    public Canvas canvas;
+    public bool timerOn;
 
     //Start with a select number of each
     void Start()
     {
+        //timerOn = true;
+        Time.timeScale = 1;
         if (!isCountingDown) {
             isCountingDown = true;
             timeRemaining = duration;
             Invoke ( "_tick", 1f );
-        }
+        } 
         swimmersSaved = 0;
         activeSwimmers = new List<Swimmer>();
         activeTanners = new List<Tanner>();
@@ -82,6 +87,7 @@ public class GameManager : MonoBehaviour
         if (timeRemaining <= 0)
         {
             player.allowMovement = false;
+            canvas.GetComponent<GameOver>().LoadGameOver();
         }
         if (timeRemaining%60 < 10)
         {
@@ -122,9 +128,15 @@ public class GameManager : MonoBehaviour
                 swimmersSaved++;
                 //Swimmer deleteSwimmer = activeSwimmers[i];
                 activeSwimmers[i].kill();
-                activeSwimmers.Remove(activeSwimmers[i]);
-                score += 20;
-                
+                if (activeSwimmers[i].willDrown)
+                {
+                    activeSwimmers.Remove(activeSwimmers[i]);
+                    score += 20;
+                } else
+                {
+                    activeSwimmers.Remove(activeSwimmers[i]);
+                    score += 10;
+                }   
             } else if (activeSwimmers[i].willDrown)
             {
                 if (currentTime - activeSwimmers[i].timeSpawned >= activeSwimmers[i].lifeSpan)
@@ -151,9 +163,15 @@ public class GameManager : MonoBehaviour
                 tannersSaved++;
                 //Tanner deleteTanner = activeTanners[i];
                 activeTanners[i].kill();
-                activeTanners.Remove(activeTanners[i]);
-                score += 10;
-                
+                if (activeTanners[i].willBurn)
+                {
+                    activeTanners.Remove(activeTanners[i]);
+                    score += 10;
+                } else
+                {
+                    activeTanners.Remove(activeTanners[i]);
+                    score += 5;
+                }   
             } else if (activeTanners[i].willBurn)
             {
                 if (currentTime - activeTanners[i].timeSpawned >= activeTanners[i].lifeSpan)
@@ -304,11 +322,34 @@ public class GameManager : MonoBehaviour
     }
 
     private void _tick() {
-        timeRemaining--;
-        if(timeRemaining > 0) {
-            Invoke ( "_tick", 1f );
-        } else {
-            isCountingDown = false;
+        if (timerOn)
+        {
+            timeRemaining--;
+            if(timeRemaining > 0) {
+                Invoke ( "_tick", 1f );
+            } else {
+                isCountingDown = false;
+            }
+        } else
+        {
+            timeRemaining = timeRemaining;
+            Invoke ("_tick", 1f);
         }
+        
+    }
+
+    private void _pauseTick()
+    {
+        timeRemaining = timeRemaining;
+    }
+
+    public void pauseTimer()
+    {
+        timerOn = false;
+    }
+
+    public void resumeTimer()
+    {
+        timerOn = true;
     }
 }
